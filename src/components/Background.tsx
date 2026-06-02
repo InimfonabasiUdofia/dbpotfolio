@@ -1,18 +1,32 @@
 import React, { useState, useEffect } from "react";
 import inimfon from "./../../public/inimfon.svg";
+import CubesLogo from "./Glasstube";
 import {
   Github,
   Linkedin,
   Mail,
   ExternalLink,
-  Code,
   ChevronRight,
+  Terminal,
+  Database,
+  GitBranch,
+  Server,
+  HardDrive,
+  Shield,
+  Cpu,
+  Network,
+  FileCode,
+  BarChart2,
+  Coffee,
+  Braces,
 } from "lucide-react";
 
-// Type definitions
+// ── Types ────────────────────────────────────────────────────────────────────
+
+type SectionId = "home" | "about" | "skills" | "projects" | "contact";
+
 type Skill = {
   name: string;
-  level: number;
   icon: React.ReactElement;
 };
 
@@ -24,19 +38,35 @@ type Project = {
   live: string;
 };
 
-type SectionId = "home" | "about" | "skills" | "projects" | "contact";
+type Highlight = {
+  label: string;
+  value: string;
+  sub: string;
+};
+
+type AboutCard = {
+  icon: React.ReactElement;
+  title: string;
+  desc: string;
+};
+
+type ContactItem = {
+  icon: React.ReactElement;
+  title: string;
+  value: string;
+};
+
+// ── Component ────────────────────────────────────────────────────────────────
 
 const Portfolio: React.FC = () => {
   const [activeSection, setActiveSection] = useState<SectionId>("home");
   const [isVisible, setIsVisible] = useState<Record<string, boolean>>({});
 
-  // Smooth scrolling to sections
   const scrollToSection = (sectionId: SectionId): void => {
     const element = document.getElementById(sectionId);
     element?.scrollIntoView({ behavior: "smooth" });
   };
 
-  // Intersection Observer for animations
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -47,73 +77,135 @@ const Portfolio: React.FC = () => {
           }
         });
       },
-      { threshold: 0.3 }
+      { threshold: 0.2 }
     );
 
     const sections = document.querySelectorAll("section[id]");
     sections.forEach((section) => observer.observe(section));
-
     return () => observer.disconnect();
   }, []);
 
+  // ── Data ──────────────────────────────────────────────────────────────────
+
   const skills: Skill[] = [
-    { name: "React.js", level: 90, icon: <Code className="w-6 h-6" /> },
-    { name: "JavaScript", level: 85, icon: <Code className="w-6 h-6" /> },
-    { name: "Typescript", level: 80, icon: <Code className="w-6 h-6" /> },
-    { name: "Firebase", level: 75, icon: <Code className="w-6 h-6" /> },
-    { name: "Next.js", level: 70, icon: <Code className="w-6 h-6" /> },
-    { name: "Java", level: 75, icon: <Code className="w-6 h-6" /> },
+    { name: "PostgreSQL", icon: <Database className="w-5 h-5" /> },
+    { name: "MySQL", icon: <Database className="w-5 h-5" /> },
+    { name: "Oracle DB", icon: <Database className="w-5 h-5" /> },
+    { name: "SQL Server", icon: <Database className="w-5 h-5" /> },
+    { name: "psql", icon: <Terminal className="w-5 h-5" /> },
+    { name: "Shell Scripting", icon: <Terminal className="w-5 h-5" /> },
+  ];
+
+  const skills2: Skill[] = [
+    { name: "Python", icon: <Braces className="w-5 h-5" /> },
+    { name: "Java", icon: <Coffee className="w-5 h-5" /> },
+    { name: "SQL", icon: <FileCode className="w-5 h-5" /> },
+    { name: "Linux", icon: <Server className="w-5 h-5" /> },
+    { name: "Git", icon: <GitBranch className="w-5 h-5" /> },
+    { name: "Docker", icon: <HardDrive className="w-5 h-5" /> },
+  ];
+
+  const skills3: Skill[] = [
+    { name: "DB Backup & Recovery", icon: <Shield className="w-5 h-5" /> },
+    { name: "ETL Pipelines", icon: <Cpu className="w-5 h-5" /> },
+    { name: "Data Warehousing", icon: <Database className="w-5 h-5" /> },
+    { name: "Windows Server", icon: <Server className="w-5 h-5" /> },
+    { name: "Network Admin", icon: <Network className="w-5 h-5" /> },
+    { name: "Data Analysis", icon: <BarChart2 className="w-5 h-5" /> },
   ];
 
   const projects: Project[] = [
     {
-      title: "Green Research",
+      title: "PG Backup Toolkit",
       description:
-        "Developed a web application that analyzes environmental data to recommend the most suitable crops for a specific region. Leveraged React, APIs, and geolocation data to deliver actionable insights for farmers and agricultural stakeholders.",
-
-      tech: ["React js", "Bootstrap", "Firestore", "Firebase"],
-      github: "",
-      live: "https://green-reasearch-movs.vercel.app/",
-    },
-    {
-      title: "DocFind",
-      description:
-        "Built a healthcare platform that connects doctors and patients, featuring real-time chat powered by Firebase for instant message updates, secure communication, and a seamless consultation experience.",
-
-      tech: ["React", "Firebase", "Tailwind", "Firestore"],
-      github: "",
-      live: "https://docfind-seven.vercel.app/",
-    },
-    {
-      title: "Pilot Air",
-      description:
-        "Developed a Java GUI application using Swing that enables users to book flights from Paris to destinations worldwide, featuring flight search, selection, and reservation functionalities (payment integration not included).",
-
-      tech: ["Java", "Java Swing", "PostgreSql"],
-      github: "https://github.com/InimfonabasiUdofia/Flight_ticket_system",
+        "Automated PostgreSQL backup and recovery toolkit using Bash scripting. Features timestamped backups, automated retention policies, secure .env-based credential management, and cleanup of outdated backups for optimal storage.",
+      tech: ["PostgreSQL", "Bash", "Linux", "Shell Scripting"],
+      github: "https://github.com/InimfonabasiUdofia/database-backup-and-restore",
       live: "",
     },
     {
-      title: "Quiz trivia",
+      title: "Data Pipeline — Environmental Metrics",
       description:
-        "Developed an interactive quiz trivia website that allows users to test their knowledge across multiple categories. The platform have features like dynamically generated questions, real-time score tracking, and a user-friendly interface designed for engagement.",
-      tech: ["React", "Firebase", "Chart.js", "Tailwind", "Firestore"],
-      github: "",
-      live: "https://quiz-one-roan.vercel.app/",
+        "End-to-end ETL pipeline automating collection, processing, and storage of environmental datasets. Designed PostgreSQL schemas optimized for analytics, with shell scripts for scheduling, validation, and monitoring of data ingestion workflows.",
+      tech: ["PostgreSQL", "Shell Scripting", "Linux", "ETL"],
+      github: "https://github.com/InimfonabasiUdofia/data-pipeline",
+      live: "",
+    },
+
+  ];
+
+  const highlights: Highlight[] = [
+    { label: "DB Technologies", value: "4+", sub: "PostgreSQL, MySQL, Oracle, SQL Server" },
+    { label: "Core Focus", value: "DBA", sub: "Backup, Recovery, Performance" },
+    { label: "Scripting", value: "Bash + Python", sub: "Automation & ETL" },
+    { label: "OS Experience", value: "Linux", sub: "& Windows Server" },
+  ];
+
+  const aboutCards: AboutCard[] = [
+    {
+      icon: <Database className="w-5 h-5 text-amber-400" />,
+      title: "DB Administration",
+      desc: "Backup, recovery, schema design, query optimization",
+    },
+    {
+      icon: <Terminal className="w-5 h-5 text-amber-400" />,
+      title: "Automation",
+      desc: "Shell scripting, ETL pipelines, cron scheduling",
+    },
+    {
+      icon: <Server className="w-5 h-5 text-amber-400" />,
+      title: "Systems",
+      desc: "Linux admin, Windows Server, Docker",
+    },
+    {
+      icon: <BarChart2 className="w-5 h-5 text-amber-400" />,
+      title: "Data",
+      desc: "Data warehousing, EDA with Python, analytics",
     },
   ];
 
-  const sectionIds: SectionId[] = [
-    "home",
-    "about",
-    "skills",
-    "projects",
-    "contact",
+  const contactItems: ContactItem[] = [
+    {
+      icon: <Mail className="w-8 h-8 mx-auto mb-4 text-amber-400" />,
+      title: "Email",
+      value: "inimfonabasi2323@gmail.com",
+    },
+    {
+      icon: <Github className="w-8 h-8 mx-auto mb-4 text-amber-400" />,
+      title: "GitHub",
+      value: "@InimfonabasiUdofia",
+    },
+    {
+      icon: <Linkedin className="w-8 h-8 mx-auto mb-4 text-amber-400" />,
+      title: "LinkedIn",
+      value: "Inimfonabasi Udofia",
+    },
   ];
+
+  const skillRows: Array<{ row: Skill[]; dir: string; label: string }> = [
+    { row: skills, dir: "marquee", label: "Databases" },
+    { row: skills2, dir: "marquee-reverse", label: "Languages & Tools" },
+    { row: skills3, dir: "marquee-slow", label: "DBA Expertise" },
+  ];
+
+  const coursework: string[] = [
+    "Database Systems",
+    "Data Structures",
+    "Algorithms",
+    "Operating Systems",
+    "Computer Networks",
+    "Software Engineering",
+    "Data Mining",
+    "Data Warehousing",
+  ];
+
+  const sectionIds: SectionId[] = ["home", "about", "skills", "projects", "contact"];
+
+  // ── Render ────────────────────────────────────────────────────────────────
 
   return (
     <div className="min-h-screen w-full bg-black text-white overflow-x-hidden">
-      {/* Animated background */}
+      {/* Animated grid background */}
       <div className="fixed inset-0 z-0">
         <svg
           width="100%"
@@ -123,18 +215,8 @@ const Portfolio: React.FC = () => {
           className="absolute inset-0"
         >
           <defs>
-            <pattern
-              id="grid"
-              width="8"
-              height="8"
-              patternUnits="userSpaceOnUse"
-            >
-              <path
-                d="M 10 0 L 0 0 0 10"
-                fill="none"
-                stroke="#222"
-                strokeWidth="0.3"
-              />
+            <pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse">
+              <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#222" strokeWidth="0.3" />
             </pattern>
           </defs>
           <rect width="100%" height="100%" fill="url(#grid)" opacity="0.5">
@@ -146,119 +228,112 @@ const Portfolio: React.FC = () => {
               repeatCount="indefinite"
             />
           </rect>
-          <rect width="100%" height="100%" fill="url(#grid)" opacity="0.3">
-            <animateTransform
-              attributeName="transform"
-              type="translate"
-              values="0,0; 0,1; 0,0; 0,-1; 0,0"
-              dur="9s"
-              repeatCount="indefinite"
-            />
-          </rect>
         </svg>
       </div>
 
-      {/* Content Container */}
       <div className="relative z-10">
-        {/* Navigation */}
-        <nav className=" top-0 left-0 right-0 z-50  border-white/10">
+        {/* ── Navigation ── */}
+        <nav className="top-0 left-0 right-0 z-50 border-white/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex justify-between items-center py-4">
-              <div className="text-xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
-                <img className="h-7" src={inimfon} alt="" />
+              {/* Logo — your original SVG */}
+              <div className="text-xl font-bold">
+                <img className="h-7" src={inimfon} alt="Inimfon Udofia logo" />
               </div>
 
-              {/* Desktop Navigation */}
+              {/* Desktop nav */}
               <div className="hidden md:flex space-x-8">
                 {sectionIds.map((section) => (
                   <button
                     key={section}
                     onClick={() => scrollToSection(section)}
-                    className={`capitalize transition-colors duration-200 hover:text-purple-400 ${
-                      activeSection === section
-                        ? "text-purple-400"
-                        : "text-white"
+                    className={`capitalize transition-colors duration-200 hover:text-amber-400 ${
+                      activeSection === section ? "text-amber-400" : "text-white"
                     }`}
                   >
                     {section}
                   </button>
                 ))}
               </div>
-
-              {/* Mobile Menu Button */}
             </div>
           </div>
-
-          {/* Mobile Navigation */}
         </nav>
 
-        {/* Hero Section */}
-        <section
-          id="home"
-          className=" flex items-center justify-center px-4 pt-20"
-        >
-          <div className="text-center max-w-4xl mx-auto">
+        {/* ── Hero ── */}
+        <section id="home" className="min-h-screen flex items-center justify-center px-4">
+          <div className="text-center max-w-4xl">
             <div
               className={`transform transition-all duration-1000 ${
-                isVisible.home
-                  ? "translate-y-0 opacity-100"
-                  : "translate-y-10 opacity-0"
+                isVisible["home"] ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
               }`}
             >
-              <div className="w-32 h-32 mx-auto mb-8 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 p-1">
-                <div className="w-full h-full rounded-full bg-gray-800 flex items-center justify-center">
-                  <span className="text-3xl font-bold text-white">IU</span>
+              {/* Your original CubesLogo / database sign */}
+              <div className="flex justify-center text-center">
+                <div style={{ width: 350, height: 350 }}>
+                  <CubesLogo />
                 </div>
               </div>
 
-              <h1 className="text-5xl md:text-6xl font-bold mb-6">
-                <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-red-400 bg-clip-text text-transparent">
+              <h1 className="text-5xl md:text-6xl font-bold mb-2 relative bottom-9">
+                <span className="bg-gradient-to-r from-amber-400 to-amber-200 bg-clip-text text-transparent">
                   Inimfon Udofia
                 </span>
               </h1>
 
-              <p className="text-xl md:text-2xl text-gray-300 mb-6 leading-relaxed">
-                FrontEnd Developer
+              <p className="text-xl md:text-2xl text-gray-300  font-mono tracking-wider relative bottom-9">
+                Database Administrator
               </p>
 
-              <p className="text-lg text-gray-400 mb-10 max-w-2xl mx-auto">
-                Passionate about creating beautiful, functional web applications
-                that solve real-world problems
+              <p className="text-lg text-gray-400 mb-10 max-w-2xl mx-auto relative bottom-9">
+                Specializing in PostgreSQL administration, database backup & recovery, ETL pipeline
+                development, and Linux system automation.
               </p>
 
-              <div className="flex flex-wrap justify-center gap-4 mb-10">
-                <a href="https://cal.com/inimfonabasi-udofia/30min?overlayCalendar=true">
-                  <button
-                    // onClick={() => scrollToSection('projects')}
-                    className="px-8 py-3 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-semibold rounded-full transition-all duration-200 transform hover:scale-105"
+              {/* Stat highlights */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10 max-w-3xl mx-auto relative bottom-9">
+                {highlights.map((h) => (
+                  <div
+                    key={h.label}
+                    className="bg-white/5 border border-white/10 rounded-xl p-4 text-center backdrop-blur-sm"
                   >
-                    Book a call
+                    <div className="text-amber-400 font-bold text-lg font-mono">{h.value}</div>
+                    <div className="text-white text-xs font-semibold mt-1">{h.label}</div>
+                    <div className="text-gray-500 text-xs mt-1">{h.sub}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap justify-center gap-4 mb-10 relative bottom-9">
+                <a href="https://cal.com/inimfonabasi-udofia/30min?overlayCalendar=true">
+                  <button className="px-8 py-3 bg-gradient-to-r from-amber-400 to-amber-200 hover:from-amber-500 hover:to-amber-300 text-gray-900 font-semibold rounded-full transition-all duration-200 transform hover:scale-105">
+                    Book a Call
                   </button>
                 </a>
-
-                <button className="px-8 py-3 border border-purple-400 text-purple-400 hover:bg-purple-400 hover:text-white font-semibold rounded-full transition-all duration-200 flex items-center gap-2">
-                  Resume
-                </button>
+                <a href="https://github.com/InimfonabasiUdofia">
+                  <button className="px-8 py-3 border border-amber-400 text-amber-400 hover:bg-amber-400 hover:text-black font-semibold rounded-full transition-all duration-200 flex items-center gap-2">
+                    <Github size={18} /> GitHub
+                  </button>
+                </a>
               </div>
 
               <div className="flex justify-center space-x-6">
                 <a
                   href="https://github.com/InimfonabasiUdofia"
-                  className="text-gray-400 hover:text-purple-400 transition-colors duration-200"
+                  className="text-gray-400 hover:text-amber-400 transition-colors duration-200"
                 >
                   <Github size={24} />
                 </a>
                 <a
-                  href="https://www.linkedin.com/in/inimfonabasi-udofia/"
-                  className="text-gray-400 hover:text-purple-400 transition-colors duration-200"
+                  href="https://www.linkedin.com/in/inimfonabasi-udofia-6a6246410/"
+                  className="text-gray-400 hover:text-amber-400 transition-colors duration-200"
                 >
                   <Linkedin size={24} />
                 </a>
                 <a
-                  href="https://mail.google.com/mail/?view=cm&fs=1&to=inimfonabasi2323@gmail.com"
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=inimfonabasi233@gmail.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-purple-400 transition-colors duration-200"
+                  className="text-gray-400 hover:text-amber-400 transition-colors duration-200"
                 >
                   <Mail size={24} />
                 </a>
@@ -267,124 +342,142 @@ const Portfolio: React.FC = () => {
           </div>
         </section>
 
-        {/* About Section */}
+        {/* ── About ── */}
         <section id="about" className="py-20 px-4">
           <div className="max-w-6xl mx-auto">
             <div
               className={`transform transition-all duration-1000 ${
-                isVisible.about
-                  ? "translate-y-0 opacity-100"
-                  : "translate-y-10 opacity-0"
+                isVisible["about"] ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
               }`}
             >
               <h2 className="text-4xl md:text-5xl font-bold text-center mb-10">
-                <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-amber-400 to-amber-200 bg-clip-text text-transparent">
                   About Me
                 </span>
               </h2>
 
-              <div className="grid   items-center">
-                <div className="space-y-6 text-gray-300">
-                  <p className="text-lg leading-relaxed font-[poppins]">
-                    Frontend developer specializing in React.js and Next.js,
-                    building scalable, high-performance web applications.
-                    Experienced in TypeScript, Tailwind, Bootstrap, and SSR/SSG
-                    for optimized performance, accessibility, and SEO.
-                    Highlights include reducing page load times by 40%,
-                    developing real-time dashboards with Redux, creating
-                    reusable component libraries, and implementing frontend
-                    testing with Jest, React Testing Library, and Cypress.
-                    Currently pursuing a Computer Science degree.
+              <div className="grid md:grid-cols-3 gap-6">
+                <div className="md:col-span-2 space-y-5 text-gray-300 text-lg leading-relaxed">
+                  <p>
+                    I'm a Computer Science student (Expected Graduation: July 2027) with a strong
+                    focus on database administration and data infrastructure. My work centers on
+                    PostgreSQL administration, automated backup and recovery systems, ETL pipeline
+                    development, and Linux-based shell automation.
                   </p>
+                  <p>
+                    I've built hands-on projects including a PostgreSQL Backup & Restore Toolkit and
+                    an automated data pipeline for environmental metrics — both showcasing my ability
+                    to design reliable, production-grade database workflows.
+                  </p>
+                  <p>
+                    My background also includes frontend experience and a current role as a
+                    Networking & Technology Intern at Coquina, where I work on network
+                    infrastructure, system monitoring, and enterprise systems administration.
+                  </p>
+                </div>
+
+                <div className="space-y-4">
+                  {aboutCards.map((item) => (
+                    <div
+                      key={item.title}
+                      className="flex items-start gap-3 p-4 bg-white/5 border border-white/10 rounded-xl backdrop-blur-sm"
+                    >
+                      <div className="mt-0.5">{item.icon}</div>
+                      <div>
+                        <div className="text-white font-semibold text-sm">{item.title}</div>
+                        <div className="text-gray-400 text-xs mt-0.5">{item.desc}</div>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Skills Section */}
+        {/* ── Skills ── */}
         <section id="skills" className="py-20 px-4">
           <div className="max-w-6xl mx-auto">
             <div
               className={`transform transition-all duration-1000 ${
-                isVisible.skills
-                  ? "translate-y-0 opacity-100"
-                  : "translate-y-10 opacity-0"
+                isVisible["skills"] ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
               }`}
             >
               <h2 className="text-4xl md:text-5xl font-bold text-center mb-16">
-                <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-amber-400 to-amber-200 bg-clip-text text-transparent">
                   Skills & Expertise
                 </span>
               </h2>
 
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {skills.map((skill, index) => (
-                  <div
-                    key={skill.name}
-                    className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 hover:bg-white/10 transition-all duration-300 transform hover:scale-105"
-                    style={{ animationDelay: `${index * 0.1}s` }}
-                  >
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="text-purple-400">{skill.icon}</div>
-                      <h3 className="text-xl font-semibold text-white">
-                        {skill.name}
-                      </h3>
-                    </div>
+              <div className="relative overflow-hidden py-12">
+                <div className="absolute left-0 top-0 z-10 h-full w-40 bg-gradient-to-r from-black to-transparent" />
+                <div className="absolute right-0 top-0 z-10 h-full w-40 bg-gradient-to-l from-black to-transparent" />
 
-                    <div className="mb-2">
-                      <div className="flex justify-between text-sm text-gray-400 mb-1">
-                        <span>Proficiency</span>
-                        <span>{skill.level}%</span>
-                      </div>
-                      <div className="w-full bg-gray-700 rounded-full h-2">
+                {skillRows.map(({ row, dir, label }) => (
+                  <div key={label} className="overflow-hidden mb-6">
+                    <div className={`flex animate-${dir} gap-6 min-w-max`}>
+                      {[...row, ...row].map((skill, i) => (
                         <div
-                          className="bg-gradient-to-r from-purple-500 to-pink-500 h-2 rounded-full transition-all duration-1000 ease-out"
-                          style={{
-                            width: isVisible.skills ? `${skill.level}%` : "0%",
-                            transitionDelay: `${index * 0.1}s`,
-                          }}
-                        ></div>
-                      </div>
+                          key={i}
+                          className="flex items-center gap-3 px-6 py-4 rounded-xl bg-white/5 backdrop-blur-md border border-white/10"
+                        >
+                          <div className="text-amber-400">{skill.icon}</div>
+                          <span className="text-white text-sm font-medium">{skill.name}</span>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 ))}
+              </div>
+
+              {/* Coursework */}
+              <div className="mt-8 p-6 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm">
+                <p className="text-amber-400 text-xs font-semibold tracking-widest uppercase mb-3">
+                  Relevant Coursework
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {coursework.map((c) => (
+                    <span
+                      key={c}
+                      className="px-3 py-1 bg-amber-500/10 text-amber-300 text-xs rounded-full border border-amber-500/20"
+                    >
+                      {c}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Projects Section */}
+        {/* ── Projects ── */}
         <section id="projects" className="py-20 px-4">
           <div className="max-w-7xl mx-auto">
             <div
               className={`transform transition-all duration-1000 ${
-                isVisible.projects
-                  ? "translate-y-0 opacity-100"
-                  : "translate-y-10 opacity-0"
+                isVisible["projects"] ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
               }`}
             >
               <h2 className="text-4xl md:text-5xl font-bold text-center mb-16">
-                <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-amber-400 to-amber-200 bg-clip-text text-transparent">
                   Featured Projects
                 </span>
               </h2>
 
-              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+              <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
                 {projects.map((project) => (
                   <div
                     key={project.title}
-                    className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl overflow-hidden hover:bg-white/10 transition-all duration-300 transform hover:scale-105 group"
+                    className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl overflow-hidden hover:bg-white/10 transition-all duration-300 transform hover:scale-105 group flex flex-col"
                   >
-                    <div className="relative overflow-hidden">
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-                    </div>
+                    <div className="h-1 w-full bg-gradient-to-r from-amber-400 to-amber-200" />
 
-                    <div className="p-6">
-                      <h3 className="text-xl font-semibold text-white mb-3">
-                        {project.title}
-                      </h3>
-                      <p className="text-gray-400 mb-4 text-sm leading-relaxed">
+                    <div className="p-6 flex flex-col flex-1">
+                      <span className="inline-block mb-2 px-2 py-0.5 bg-amber-500/20 text-amber-300 text-xs rounded-full border border-amber-500/30 w-fit">
+                        DBA Project
+                      </span>
+                      <h3 className="text-lg font-semibold text-white mb-3">{project.title}</h3>
+                      <p className="text-gray-400 mb-4 text-sm leading-relaxed flex-1">
                         {project.description}
                       </p>
 
@@ -392,32 +485,29 @@ const Portfolio: React.FC = () => {
                         {project.tech.map((tech) => (
                           <span
                             key={tech}
-                            className="px-3 py-1 bg-purple-500/20 text-purple-300 text-xs rounded-full border border-purple-500/30"
+                            className="px-2 py-1 bg-amber-500/10 text-amber-300 text-xs rounded-full border border-amber-500/20"
                           >
                             {tech}
                           </span>
                         ))}
                       </div>
-                       
+
                       <div className="flex gap-3">
-                      {project.github?
+                        {project.github ? (
                           <a
-                          href={project.github}
-                          className="flex items-center gap-2 px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white text-sm rounded transition-colors duration-200"
-                        >
-                          <Github size={16} />
-                          Code
-                        </a>
-                        :
-                        <a
-                        href={project.live}
-                        className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white text-sm rounded transition-all duration-200"
-                      >
-                        <ExternalLink size={16} />
-                        Live Demo
-                      </a>}
-                    
-                       
+                            href={project.github}
+                            className="flex items-center gap-2 px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white text-sm rounded transition-colors duration-200"
+                          >
+                            <Github size={14} /> Code
+                          </a>
+                        ) : (
+                          <a
+                            href={project.live}
+                            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-amber-600 to-amber-400 hover:from-amber-700 hover:to-amber-500 text-white text-sm rounded transition-all duration-200"
+                          >
+                            <ExternalLink size={14} /> Live Demo
+                          </a>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -427,76 +517,59 @@ const Portfolio: React.FC = () => {
           </div>
         </section>
 
-        {/* Contact Section */}
+        {/* ── Contact ── */}
         <section id="contact" className="py-20 px-4">
           <div className="max-w-4xl mx-auto">
             <div
               className={`transform transition-all duration-1000 ${
-                isVisible.contact
-                  ? "translate-y-0 opacity-100"
-                  : "translate-y-10 opacity-0"
+                isVisible["contact"] ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
               }`}
             >
               <h2 className="text-4xl md:text-5xl font-bold text-center mb-16">
-                <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-amber-400 to-amber-200 bg-clip-text text-transparent">
                   Get In Touch
                 </span>
               </h2>
 
               <div className="text-center mb-12">
                 <p className="text-lg text-gray-300 mb-8">
-                  I'm always interested in hearing about new opportunities and
-                  interesting projects. Let's create something amazing together!
+                  Open to database administration roles, data engineering opportunities, and
+                  interesting infrastructure projects. Let's talk.
                 </p>
               </div>
 
               <div className="grid md:grid-cols-3 gap-8 mb-12">
-                <div className="text-center p-6 bg-white/5 rounded-xl backdrop-blur-sm border border-white/10">
-                  <Mail className="w-8 h-8 mx-auto mb-4 text-purple-400" />
-                  <h3 className="text-lg font-semibold text-white mb-2">
-                    Email
-                  </h3>
-                  <p className="text-gray-400">inimfonabasi2323@email.com</p>
-                </div>
-
-                <div className="text-center p-6 bg-white/5 rounded-xl backdrop-blur-sm border border-white/10">
-                  <Github className="w-8 h-8 mx-auto mb-4 text-purple-400" />
-                  <h3 className="text-lg font-semibold text-white mb-2">
-                    GitHub
-                  </h3>
-                  <p className="text-gray-400">@InimfonabasiUdofia</p>
-                </div>
-
-                <div className="text-center p-6 bg-white/5 rounded-xl backdrop-blur-sm border border-white/10">
-                  <Linkedin className="w-8 h-8 mx-auto mb-4 text-purple-400" />
-                  <h3 className="text-lg font-semibold text-white mb-2">
-                    LinkedIn
-                  </h3>
-                  <p className="text-gray-400">inimfonabasi Udofia</p>
-                </div>
+                {contactItems.map((c) => (
+                  <div
+                    key={c.title}
+                    className="text-center p-6 bg-white/5 rounded-xl backdrop-blur-sm border border-white/10"
+                  >
+                    {c.icon}
+                    <h3 className="text-lg font-semibold text-white mb-2">{c.title}</h3>
+                    <p className="text-gray-400 text-sm">{c.value}</p>
+                  </div>
+                ))}
               </div>
 
               <div className="text-center">
-              <a
+                <a
                   href="https://mail.google.com/mail/?view=cm&fs=1&to=inimfonabasi2323@gmail.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-purple-400 transition-colors duration-200"
                 >
-                <button className="px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-semibold rounded-full transition-all duration-200 transform hover:scale-105 flex items-center gap-2 mx-auto">
-                  <Mail size={20} />
-                  Let's Talk
-                  <ChevronRight size={20} />
-                </button>
-              </a>
+                  <button className="px-8 py-4 bg-gradient-to-r from-amber-400 to-amber-200 hover:from-amber-500 hover:to-amber-300 text-gray-900 font-semibold rounded-full transition-all duration-200 transform hover:scale-105 flex items-center gap-2 mx-auto">
+                    <Mail size={20} />
+                    Let's Talk
+                    <ChevronRight size={20} />
+                  </button>
+                </a>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Footer */}
         <footer className="py-8 text-center text-gray-400 border-t border-white/10">
-          <p>&copy; 2025 Inimfon Udofia ❤️ </p>
+          <p>&copy; 2025 Inimfon Udofia — Database Administrator</p>
         </footer>
       </div>
     </div>
